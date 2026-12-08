@@ -93,9 +93,9 @@ export class Arc implements SegmentProperties {
     const dist = Math.hypot(xDist, yDist)
 
     if (fractionLength < this.length - pointDist) {
-      return { x: -xDist / dist, y: -yDist / dist }
-    } else {
       return { x: xDist / dist, y: yDist / dist }
+    } else {
+      return { x: -xDist / dist, y: -yDist / dist }
     }
   }
 
