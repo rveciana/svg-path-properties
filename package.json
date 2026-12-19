@@ -74,7 +74,7 @@
     "lockfile-lint": "^5.0.0",
     "neostandard": "0.12.2",
     "terser": "^5.43.1",
-    "tsup": "^8.1.0",
+    "tsup": "^9.0.0",
     "tsx": "^4.19.4",
     "typescript": "^5.5.3",
     "validate-conventional-commit": "^1.0.4"
