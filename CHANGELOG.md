@@ -1,5 +1,11 @@
 # svg-path-properties
 
+## 2.2.1
+
+### Patch Changes
+
+- d40a149: Treat SVG arcs with a zero radius as straight line segments.
+
 ## 2.1.0
 
 ### Minor Changes
