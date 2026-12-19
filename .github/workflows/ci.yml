@@ -25,6 +25,7 @@ jobs:
         run: npm run test
 
   release-preview:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     needs: test
     steps:
@@ -36,5 +37,5 @@ jobs:
         run: npm ci
       - name: build project
         run: npm run build
-      - name: release preview with pkr-pr-new
+      - name: release preview with pkg-pr-new
         run: npx pkg-pr-new publish

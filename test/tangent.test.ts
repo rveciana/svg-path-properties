@@ -5,6 +5,23 @@ import assert from 'node:assert'
 import { describe, test } from 'node:test'
 
 describe('Tangent calculations', () => {
+  test('arc tangents point in the direction of the path', () => {
+    const properties = new SVGPathProperties('M0,0 A10,10 0 0 1 10,10')
+    const length = properties.getTotalLength()
+    const cases: [number, [number, number]][] = [
+      [0, [1, 0]],
+      [length / 2, [Math.SQRT1_2, Math.SQRT1_2]],
+      [length, [0, 1]]
+    ]
+
+    for (const [position, [wantX, wantY]] of cases) {
+      const tangent = properties.getTangentAtLength(position)
+
+      assert.strictEqual(inDelta(tangent.x, wantX, 0.01), true)
+      assert.strictEqual(inDelta(tangent.y, wantY, 0.01), true)
+    }
+  })
+
   test('tangent is a unit vector where a control point sits on its anchor', () => {
     // The first derivative vanishes at such an endpoint, but the curve still
     // has a tangent there.
