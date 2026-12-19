@@ -73,6 +73,26 @@ describe('Parse strings', () => {
     }, Error)
   })
 
+  test('arcTo flags without separators', function (test) {
+    assert.deepEqual(parse('M0 0 a1,1,0,01,10,0'), [
+      ['M', 0, 0],
+      ['a', 1, 1, 0, 0, 1, 10, 0]
+    ])
+
+    assert.deepEqual(parse('M0 0 a1 1 0 01 10 0'), [
+      ['M', 0, 0],
+      ['a', 1, 1, 0, 0, 1, 10, 0]
+    ])
+
+    assert.deepEqual(parse('M0 0 a1 1 0 00.5.5 2 2 0 1110 0'), [
+      ['M', 0, 0],
+      ['a', 1, 1, 0, 0, 0, 0.5, 0.5],
+      ['a', 2, 2, 0, 1, 1, 10, 0]
+    ])
+
+    assert.deepEqual(parse('A 1\n1\t0 01,10,0'), [['A', 1, 1, 0, 0, 1, 10, 0]])
+  })
+
   test('Empty string', (test) => {
     assert.deepEqual(parse(''), [['M', 0, 0]])
   })
