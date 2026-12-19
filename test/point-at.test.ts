@@ -329,4 +329,23 @@ describe('Point at', () => {
     properties = new SVGPathProperties('M 1,1 l 0 0')
     assert.deepEqual(properties.getPointAtLength(0), { x: 1, y: 1 })
   })
+
+  test('zero-radius arcs are treated as straight lines, issue 257', () => {
+    const properties = new SVGPathProperties('M10,10 A0,5 0 0 1 30,10')
+
+    assert.strictEqual(properties.getTotalLength(), 20)
+    assert.deepEqual(properties.getPointAtLength(0), { x: 10, y: 10 })
+    assert.deepEqual(properties.getPointAtLength(10), { x: 20, y: 10 })
+    assert.deepEqual(properties.getTangentAtLength(5), { x: 1, y: 0 })
+
+    const continued = new SVGPathProperties('M10,10 A0,5 0 0 1 30,10 L30,20')
+
+    assert.strictEqual(continued.getTotalLength(), 30)
+    assert.deepEqual(continued.getPointAtLength(5), { x: 15, y: 10 })
+
+    const zeroYRadius = new SVGPathProperties('M10,10 A5,0 0 0 1 30,10')
+
+    assert.strictEqual(zeroYRadius.getTotalLength(), 20)
+    assert.deepEqual(zeroYRadius.getPointAtLength(10), { x: 20, y: 10 })
+  })
 })
