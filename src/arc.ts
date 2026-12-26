@@ -318,7 +318,8 @@ const angleBetween = (v0: Point, v1: Point) => {
   const p = v0.x * v1.x + v0.y * v1.y
   const n = Math.hypot(v0.x, v0.y) * Math.hypot(v1.x, v1.y)
   const sign = v0.x * v1.y - v0.y * v1.x < 0 ? -1 : 1
-  const angle = sign * Math.acos(p / n)
+  // Rounding can push the cosine slightly outside [-1, 1], where acos returns NaN
+  const angle = sign * Math.acos(clamp(p / n, -1, 1))
 
   return angle
 }
