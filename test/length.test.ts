@@ -142,4 +142,21 @@ describe('Lengths tests', () => {
     properties = new SVGPathProperties('M270 830 Q270 830 270 830')
     assert.strictEqual(inDelta(properties.getTotalLength(), 0, 0.1), true)
   })
+
+  test('Arcs whose radii are scaled up do not return NaN', () => {
+    // The radii are too small, so the arc becomes half an ellipse through both points
+    let properties = new SVGPathProperties('M0 0A1 1 0 0 1 1 6')
+    assert.strictEqual(inDelta(properties.getTotalLength(), (Math.PI * Math.hypot(1, 6)) / 2, 0.01), true)
+    const end = properties.getPointAtLength(properties.getTotalLength())
+    assert.strictEqual(inDelta(end.x, 1, 0.001), true)
+    assert.strictEqual(inDelta(end.y, 6, 0.001), true)
+
+    for (let x = 2; x <= 30; x++) {
+      for (let y = 1; y <= 30; y++) {
+        properties = new SVGPathProperties(`M0 0A1 1 0 0 1 ${x} ${y}`)
+        const expected = (Math.PI * Math.hypot(x, y)) / 2
+        assert.strictEqual(inDelta(properties.getTotalLength(), expected, 0.01), true, `${x} ${y}`)
+      }
+    }
+  })
 })
