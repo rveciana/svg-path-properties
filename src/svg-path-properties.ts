@@ -231,13 +231,15 @@ export default class SVGPathProperties implements Properties {
           )
           this.functions.push(curve)
           this.length += curve.getTotalLength()
+          prevPoint = [2 * cur[0] - prevPoint[0], 2 * cur[1] - prevPoint[1]]
         } else {
           const linearCurve = new LinearPosition(cur[0], parsed[i][1], cur[1], parsed[i][2], 'L')
           this.functions.push(linearCurve)
           this.length += linearCurve.getTotalLength()
+          // Without a previous curve the control point is the current point
+          prevPoint = cur
         }
 
-        prevPoint = [2 * cur[0] - prevPoint[0], 2 * cur[1] - prevPoint[1]]
         cur = [parsed[i][1], parsed[i][2]]
       } else if (parsed[i][0] === 't') {
         if (i > 0 && ['Q', 'q', 'T', 't'].indexOf(parsed[i - 1][0]) > -1) {
@@ -253,6 +255,7 @@ export default class SVGPathProperties implements Properties {
           )
           this.length += curve.getTotalLength()
           this.functions.push(curve)
+          prevPoint = [2 * cur[0] - prevPoint[0], 2 * cur[1] - prevPoint[1]]
         } else {
           const linearCurve = new LinearPosition(
             cur[0],
@@ -263,9 +266,10 @@ export default class SVGPathProperties implements Properties {
           )
           this.length += linearCurve.getTotalLength()
           this.functions.push(linearCurve)
+          // Without a previous curve the control point is the current point
+          prevPoint = cur
         }
 
-        prevPoint = [2 * cur[0] - prevPoint[0], 2 * cur[1] - prevPoint[1]]
         cur = [parsed[i][1] + cur[0], parsed[i][2] + cur[1]]
       } else if (parsed[i][0] === 'A') {
         const arcCurve = new Arc(

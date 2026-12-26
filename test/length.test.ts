@@ -159,4 +159,18 @@ describe('Lengths tests', () => {
       }
     }
   })
+
+  test('T after a T that has no previous Q reflects the current point', () => {
+    const expected = new SVGPathProperties('M10 0L20 0Q30 0 20 10').getTotalLength()
+    for (const path of [
+      'M10 0T20 0T20 10',
+      'M10 0t10 0t0 10',
+      'M0 0M10 0T20 0t0 10',
+      'M0 0Q5 5 0 0M10 0T20 0T20 10'
+    ]) {
+      const parts = new SVGPathProperties(path).getParts()
+      const length = parts.slice(-2).reduce((sum, part) => sum + part.length, 0)
+      assert.strictEqual(inDelta(length, expected, 0.001), true, path)
+    }
+  })
 })
